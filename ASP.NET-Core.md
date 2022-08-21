@@ -24,3 +24,15 @@ On the web host **Run()** method is called, which runs the web application and i
 * **Configure()** method sets up the application's request processing pipeline
 
 ## ASP.NET Core in process hosting
+When an ASP.NET core application is executed, the .NET runtime looks for **Main()** method which is the entry point for the application. The **Main()** method then calls **CreateDefaultBuilder()** static method of the **Host** class. 
+
+This **CreateDefaultBuilder()** method performs several tasks like 
+* Setting up the web server 
+* Loading the host and application configuration from various configuration sources
+* Configuring logging
+
+An ASP.NET core application can be hosted InProcess or OutOfProcess.
+
+### InProcess hosting in ASP.NET Core
+To configure InProcess hosting, add **<AspNetCoreHostingModel>** element to the app's project file with a value of InProcess
+**<AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>**
