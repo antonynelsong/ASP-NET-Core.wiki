@@ -44,12 +44,10 @@ In case of InProcess hosting, CreateDefaultBuilder() method calls **UseIIS()** m
 * To get the process name executing the app, use **System.Diagnostics.Process.GetCurrentProcess().ProcessName**
 * When we are run the project from Visual Studio it uses IISExpress by default. 
 * IIS Express is a lightweight, self-contained version of IIS, optimized for application development. We do not use it for production. In production we use IIS.
+* With InProcess hosting, the application is hosted in the **IIS worker process (w3wp.exe or iisexpress.exe).** 
+* With InProcess hosting, there is **only one web server** and that is the **IIS server** that hosts our application.
 
-### With out of process hosting
-* There are 2 web servers - An **internal web server** and an **external web server**. We will discuss out of process hosting in detail in our next video.
-* The internal web server is **Kestrel** and the external web server can be IIS, Nginx or Apache.
-* With **InProcess hosting**, there is only **one web server** i.e the IIS that hosts the asp.net core application. 
-* So, **we do not have the performance penalty** of proxying requests between internal and external web server.
+![image](https://user-images.githubusercontent.com/101117180/185802464-c30c8d72-4010-440f-8397-bca6638d5bde.png)
 
 ### What is Kestrel?
 Kestrel is a cross-platform web server for ASP.NET Core. It is supported on all platforms and versions that .NET Core supports. It is included by default as internal server in ASP.NET Core. Kestrel can be used, by itself as an edge server i.e Internet-facing web server that can directly process the incoming HTTP requests from the client. In Kestrel, the process used to host the app is **dotnet.exe**.
@@ -65,3 +63,44 @@ When we run a .NET Core application using the .NET Core CLI (Command-Line Interf
 In case of Kestrel, the process used to host and execute the app is **dotnet.exe**. So when we navigate to **http://localhost:5000**, we will see the project name **ASPNETCoreWebApplication** displayed.
 
 ![image](https://user-images.githubusercontent.com/101117180/185802139-cb98100e-ea8e-4565-b232-358eba3e135a.png)
+
+## ASP.NET Core out of process hosting
+
+There are 2 ways to configure Out of Process hosting
+
+**Option 1 :** Add **AspNetCoreHostingModel** element to the app's project file with a value of **OutOfProcess**
+
+![image](https://user-images.githubusercontent.com/101117180/185802572-fbd5c489-5236-40e8-ab0f-50e285156976.png)
+
+**Option 2 :** The default is OutOfProcess hosting. So if we remove the **AspNetCoreHostingModel** element from the project file, **OutOfProcess** hosting will be used by default.
+
+### With out of process hosting
+* There are 2 web servers - An **internal web server** and an **external web server**. 
+* The internal web server is **Kestrel** and the external web server can be IIS, Nginx or Apache.
+* With **InProcess hosting**, there is only **one web server** i.e the IIS that hosts the asp.net core application. 
+* So, **we do not have the performance penalty** of proxying requests between internal and external web server.
+
+Depending on how you are running the asp.net core application, the external web server may or may not be used. 
+
+**Kestrel is a cross-platform web server** that is embedded in your ASP.NET Core application. With Out of Process Hosting model, Kestrel can be used in one of the following 2 ways.
+
+* **Kestrel can be used as the internet facing web server** that process the incoming HTTP requests directly. In this model we are not using an external web server. Only Kestrel is used and it is this server that faces the internet, to directly handle the incoming HTTP requests. When we run the asp.net core application using the .NET core CLI, Kestrel is the only web server that is used to handle and process the incoming HTTP request.
+
+![image](https://user-images.githubusercontent.com/101117180/185802801-c17856bc-3036-464a-a27b-50b428a9fd87.png)
+
+* **Kestrel can also be used in combination with a reverse proxy server**, such as IIS, Nginx, or Apache.
+
+![image](https://user-images.githubusercontent.com/101117180/185802906-30ab69e1-5729-44d6-864b-7b7a9cdfc6a8.png)
+
+**If Kestrel can be used by itself as a web server, why do we need a reverse proxy server.**
+
+With Out of Process Hosting, using a reverse proxy server is a good choice as it provides an additional layer of configuration and security. It might integrate better with the existing infrastructure. It can also be used for load balancing.
+
+So, with a reverse proxy server in place, it receives incoming HTTP requests from the network and forwards them to the Kestrel server for processing. Upon processing the request, the Kestrel server sends the response to the reverse proxy server which then ultimately sends the response to the requested client over the network.
+
+_When we run the asp.net core project using the .NET Core CLI, by default it ignores the hosting setting we specified in the csproj file. So the **AspNetCoreHostingModel** element value in the **csproj** file is ignored._
+
+_Irrespective of the value you specified (**InProcess or OutOfProcess)**, it always uses **OutOfProcess **hosting and Kestrel is the web server that hosts the application and handle the http requests_.
+
+
+
