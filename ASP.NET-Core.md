@@ -100,7 +100,10 @@ So, with a reverse proxy server in place, it receives incoming HTTP requests fro
 
 _When we run the asp.net core project using the .NET Core CLI, by default it ignores the hosting setting we specified in the csproj file. So the **AspNetCoreHostingModel** element value in the **csproj** file is ignored._
 
-_Irrespective of the value you specified (**InProcess or OutOfProcess)**, it always uses **OutOfProcess **hosting and Kestrel is the web server that hosts the application and handle the http requests_.
+_Irrespective of the value you specified (**InProcess or OutOfProcess)**, it always uses **OutOfProcess** hosting and Kestrel is the web server that hosts the application and handle the http requests_.
+
+![image](https://user-images.githubusercontent.com/101117180/185803228-1c8612a8-0d69-46a1-a575-41c88db35577.png)
+
 
 
 
