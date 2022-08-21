@@ -104,6 +104,44 @@ _Irrespective of the value you specified (**InProcess or OutOfProcess)**, it alw
 
 ![image](https://user-images.githubusercontent.com/101117180/185803228-1c8612a8-0d69-46a1-a575-41c88db35577.png)
 
+## ASP.NET Core launchsettings.json file
+* You will find this file in the **Properties** folder in the project root folder.
+* The settings in this file are used when we run this ASP.NET core project either from Visual Studio or by using .NET Core CLI.
+* This file is **only used on local development machine**. We do not need it for publishing our asp.net core application.
+* If there are certain settings that you want your asp.net core application to use when you publish and deploy your app, store them in **appsettings.json** file. We usually store our application configuration settings in this file. 
+* We can also have environment specific **appsettings.json** files. For example, **appsettings.Staging.json** for the staging environment. In ASP.NET Core, in addition to **appsettings.json** file, we also have other configuration sources like **Environment variables**, **User Secrets**, C**ommand Line Arguments** and even our own **custom configuration** source.
 
+![image](https://user-images.githubusercontent.com/101117180/185803476-ca8a5b19-4068-4cbd-b4ae-45be5f912501.png)
 
+Notice, we have 2 profiles - IIS Express and ASPNETCoreWebApplication
+
+When we run the project from Visual Studio by pressing **CTRL + F5** or just **F5**, by default, the profile with **"commandName": "IISExpress"** is used. On the other hand, if we run the project using .NET Core CLI (dotnet run), the profile with the  **"commandName": "Project"** is used. 
+
+However, we can change which profile to use by clicking on the dropdownlist in Visual Studio
+
+![image](https://user-images.githubusercontent.com/101117180/185803606-dae715ff-d62a-4e23-9013-5acb2892cb4a.png)
+
+The value of the commandName property can be any one of the following. 
+* Project
+* IISExpress
+* IIS
+
+You can change the settings in **launchSettings.json** file by directly editing the file or we can also change the settings using the Graphical User Interface (GUI) provided by Visual Studio. 
+
+**To access the GUI**
+
+* Right click on the project name in Solution Explorer in Visual Studio and select **Properties** from the context menu.
+* Click on the **Debug** tab on the project **Properties** window
+
+![image](https://user-images.githubusercontent.com/101117180/185803694-12530e71-6dda-48c9-9caf-d7c09d1550e3.png)
+
+Using the GUI we can change the settings in **launchSettings.json** file. Notice, the Environment Variable **ASPNETCORE_ENVIRONMENT** is set to **Development**. We can change this value to **Staging** or **Productio**n depending on whether we are running this project in Staging or Production environment. 
+
+We can also add new environment Variables. These environment variables are available throughout our asp.net core application and we can include code that conditionally executes depending on the value of these environment variables.
+
+For example, consider the following code in the **Configure()** method in **Startup.cs** file
+
+![image](https://user-images.githubusercontent.com/101117180/185803830-cdfc14f1-9299-44f5-b8ba-54934e76efdf.png)
+
+**Developer Exception Page** is only displayed if the environment is **Development**.
 
